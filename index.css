@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface-dark text-gray-200 font-body;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100vh;
+    height: -webkit-fill-available;
+    overflow: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/20 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/30;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-primary-600/40 text-white;
+  }
+
+  /* Input date color fix */
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    color-scheme: dark;
+  }
+
+  /* Line clamp */
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-sky;
+  }
+}
+
+@layer utilities {
+  .bg-white\/8 {
+    background-color: rgb(255 255 255 / 0.08);
+  }
+
+  /* Safe area support for PWA */
+  .safe-top    { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* Light mode overrides */
+.light body {
+  @apply bg-gray-50 text-gray-800;
+}
+.light .bg-surface-dark  { @apply bg-gray-50; }
+.light .bg-surface-card  { @apply bg-white; }
+.light .bg-surface-hover { @apply bg-gray-100; }
+.light .text-white       { @apply text-gray-900; }
+.light .text-gray-200    { @apply text-gray-700; }
+.light .text-gray-300    { @apply text-gray-600; }
+.light .text-gray-400    { @apply text-gray-500; }
+.light .border-white\/10 { border-color: rgb(0 0 0 / 0.1); }
+.light .bg-white\/5      { background-color: rgb(0 0 0 / 0.03); }
+.light .bg-white\/8      { background-color: rgb(0 0 0 / 0.05); }
+.light .bg-white\/10     { background-color: rgb(0 0 0 / 0.07); }
+.light .shadow-card-dark { box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
